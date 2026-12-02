@@ -24,14 +24,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Start SUT (app-order.jar) in background
-        run: |
-          java -jar ./artifacts/app-order.jar > app.log 2>&1 &
-          echo "Waiting for SUT to start..."
-          sleep 10
+        run: java -jar ./artifacts/app-order.jar &
 
       - name: Build and Test with Gradle
         run: ./gradlew clean test
-
-      - name: Show SUT logs on failure
-        if: failure()
-        run: cat app.log
